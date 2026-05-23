@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Magnesium Glycinate de Bodega Portilla. Relájate, recupera, duerme. Pídelo por WhatsApp con envío en Colombia.">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="index, follow">
+
+  <!-- ═══ CONFIG: edita estas URLs/IDs antes de publicar ═══ -->
+  <script>
+    window.LANDING_CONFIG = {
+      siteUrl: 'https://REEMPLAZA-TU-DOMINIO.com',
+      metaPixelId: 'REEMPLAZA_PIXEL_ID',
+      gaMeasurementId: 'G-REEMPLAZA_ID',
+      precioLinea: 'Consulta precio y envío · Respuesta rápida por WhatsApp',
+      precioCta: 'Pregunta precio y disponibilidad hoy'
+    };
+  </script>
+
+  <title>Magnesium Glycinate | Bodega Portilla</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  <link rel="canonical" href="https://REEMPLAZA-TU-DOMINIO.com/">
+
+  <!-- Open Graph / WhatsApp / Instagram -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="Bodega Portilla">
+  <meta property="og:title" content="Magnesium Glycinate | Bodega Portilla">
+  <meta property="og:description" content="Relájate. Recupera. Duerme. Magnesium Glycinate premium. Pídelo por WhatsApp.">
+  <meta property="og:url" content="https://REEMPLAZA-TU-DOMINIO.com/">
+  <meta property="og:image" content="https://REEMPLAZA-TU-DOMINIO.com/imagenes/1.webp">
+  <meta property="og:image:width" content="480">
+  <meta property="og:image:alt" content="Magnesium Glycinate Bodega Portilla">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Magnesium Glycinate | Bodega Portilla">
+  <meta name="twitter:description" content="Relájate. Recupera. Duerme. Pídelo por WhatsApp.">
+  <meta name="twitter:image" content="https://REEMPLAZA-TU-DOMINIO.com/imagenes/1.webp">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black: #000000;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1da851;
+      --white: #ffffff;
+      --glow: rgba(37, 211, 102, 0.55);
+      --max-w: 480px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --accent: #7c6cff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Loader inicial */
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--black);
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .page-loader.oculto {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .page-loader__spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      border-top-color: var(--whatsapp);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .page-loader__text {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.4);
+      text-transform: uppercase;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Secciones */
+    .seccion {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100vh;
+      min-height: 100svh;
+      background: var(--black);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .seccion.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .seccion--solo-imagen {
+      min-height: auto;
+    }
+
+    .seccion picture {
+      display: block;
+      width: 100%;
+      max-width: var(--max-w);
+    }
+
+    .seccion img {
+      width: 100%;
+      max-width: var(--max-w);
+      height: auto;
+      display: block;
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+    }
+
+    .seccion.visible img {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    #seccion-1 img {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .boton-wrapper {
+      width: 100%;
+      max-width: var(--max-w);
+      padding: 16px;
+      padding-bottom: calc(16px + var(--safe-bottom));
+      background: var(--black);
+      flex-shrink: 0;
+    }
+
+    .promo-linea {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+    }
+
+    .promo-linea--cta {
+      font-size: 0.85rem;
+      color: var(--whatsapp);
+      margin-bottom: 12px;
+    }
+
+    .btn-whatsapp {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+      padding: 1rem 1.25rem;
+      background: var(--whatsapp);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      text-align: center;
+      border: none;
+      border-radius: 14px;
+      box-shadow:
+        0 4px 24px rgba(37, 211, 102, 0.45),
+        0 0 0 0 var(--glow);
+      animation: pulse-whatsapp 2s ease-in-out infinite;
+      transition: transform 0.2s ease, background 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-whatsapp__sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      opacity: 0.92;
+    }
+
+    .btn-whatsapp:active {
+      transform: scale(0.97);
+      background: var(--whatsapp-dark);
+    }
+
+    .btn-whatsapp--large {
+      padding: 1.2rem 1.5rem;
+      font-size: 1.05rem;
+      border-radius: 16px;
+      animation: pulse-whatsapp-strong 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse-whatsapp {
+      0%, 100% {
+        box-shadow: 0 4px 24px rgba(37, 211, 102, 0.45), 0 0 0 0 rgba(37, 211, 102, 0.5);
+      }
+      50% {
+        box-shadow: 0 6px 32px rgba(37, 211, 102, 0.65), 0 0 0 14px rgba(37, 211, 102, 0);
+      }
+    }
+
+    @keyframes pulse-whatsapp-strong {
+      0%, 100% {
+        box-shadow: 0 6px 36px rgba(37, 211, 102, 0.55), 0 0 0 0 rgba(37, 211, 102, 0.65);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 10px 48px rgba(37, 211, 102, 0.8), 0 0 0 22px rgba(37, 211, 102, 0);
+        transform: scale(1.02);
+      }
+    }
+
+    .fab-whatsapp {
+      position: fixed;
+      bottom: calc(1.25rem + var(--safe-bottom));
+      right: 1rem;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 58px;
+      background: var(--whatsapp);
+      border-radius: 50%;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5), 0 0 0 0 var(--glow);
+      animation: pulse-fab 2s ease-in-out infinite;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .fab-whatsapp:active { transform: scale(0.92); }
+
+    .fab-whatsapp svg {
+      width: 32px;
+      height: 32px;
+      fill: var(--white);
+    }
+
+    .footer-mini {
+      width: 100%;
+      max-width: var(--max-w);
+      padding: 12px 16px 20px;
+      text-align: center;
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: 0.06em;
+      background: var(--black);
+    }
+
+    .indicador-scroll {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 0 4px;
+      background: var(--black);
+      width: 100%;
+      max-width: var(--max-w);
+    }
+
+    .indicador-scroll span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .indicador-scroll span.activo {
+      background: var(--whatsapp);
+      transform: scale(1.25);
+    }
+
+    @keyframes pulse-fab {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5), 0 0 0 0 rgba(37, 211, 102, 0.45); }
+      50% { box-shadow: 0 6px 28px rgba(37, 211, 102, 0.7), 0 0 0 12px rgba(37, 211, 102, 0); }
+    }
+
+    @media (min-width: 481px) {
+      body { display: flex; flex-direction: column; align-items: center; }
+      .btn-whatsapp { font-size: 1.1rem; padding: 1.1rem 1.5rem; }
+      .btn-whatsapp--large { font-size: 1.15rem; padding: 1.3rem 1.75rem; }
+      .fab-whatsapp { width: 64px; height: 64px; right: 1.5rem; }
+      .fab-whatsapp svg { width: 36px; height: 36px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .seccion, .seccion img { opacity: 1; transform: none; transition: none; }
+      .btn-whatsapp, .btn-whatsapp--large, .fab-whatsapp, .page-loader__spinner { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="page-loader__spinner"></div>
+    <span class="page-loader__text">Bodega Portilla</span>
+  </div>
+
+  <!-- SECCIÓN 1 — HERO -->
+  <div class="seccion" id="seccion-1" data-slide="0">
+    <picture>
+      <source srcset="imagenes/1.webp" type="image/webp">
+      <img src="imagenes/1.png" alt="Magnesium Glycinate — Relájate, recupera, duerme" width="480" height="854" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="boton-wrapper">
+      <p class="promo-linea" id="promo-hero"></p>
+      <a href="https://wa.me/573173752073?text=Hola%2C%20quiero%20pedir%20Magnesium%20Glycinate%20de%20Bodega%20Portilla" class="btn-whatsapp" data-track="hero" target="_blank" rel="noopener noreferrer">
+        <span>💬 PEDIR POR WHATSAPP</span>
+        <span class="btn-whatsapp__sub" id="precio-hero"></span>
+      </a>
+      <nav class="indicador-scroll" aria-label="Progreso de la landing">
+        <span class="activo" data-dot="0"></span>
+        <span data-dot="1"></span>
+        <span data-dot="2"></span>
+        <span data-dot="3"></span>
+        <span data-dot="4"></span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 2 — BENEFICIOS -->
+  <div class="seccion seccion--solo-imagen" id="seccion-2" data-slide="1">
+    <picture>
+      <source srcset="imagenes/2.webp" type="image/webp">
+      <img src="imagenes/2.png" alt="Beneficios que sientes — Magnesium Glycinate" width="480" height="854" loading="lazy" decoding="async">
+    </picture>
+  </div>
+
+  <!-- SECCIÓN 3 — RESULTADOS -->
+  <div class="seccion seccion--solo-imagen" id="seccion-3" data-slide="2">
+    <picture>
+      <source srcset="imagenes/3.webp" type="image/webp">
+      <img src="imagenes/3.png" alt="Resultados reales — Magnesium Glycinate" width="480" height="854" loading="lazy" decoding="async">
+    </picture>
+  </div>
+
+  <!-- SECCIÓN 4 — QUIÉN DEBE TOMARLO -->
+  <div class="seccion seccion--solo-imagen" id="seccion-4" data-slide="3">
+    <picture>
+      <source srcset="imagenes/4.webp" type="image/webp">
+      <img src="imagenes/4.png" alt="¿Quién debería tomarlo? — Magnesium Glycinate" width="480" height="854" loading="lazy" decoding="async">
+    </picture>
+  </div>
+
+  <!-- SECCIÓN 5 — CTA FINAL -->
+  <div class="seccion" id="seccion-5" data-slide="4">
+    <picture>
+      <source srcset="imagenes/5.webp" type="image/webp">
+      <img src="imagenes/5.png" alt="Tu descanso, tu calma, tu mejor versión — Bodega Portilla" width="480" height="854" loading="lazy" decoding="async">
+    </picture>
+    <div class="boton-wrapper">
+      <p class="promo-linea promo-linea--cta" id="promo-cta"></p>
+      <a href="https://wa.me/573173752073?text=Hola%2C%20quiero%20mi%20Magnesium%20Glycinate%20de%20Bodega%20Portilla" class="btn-whatsapp btn-whatsapp--large" data-track="cta-final" target="_blank" rel="noopener noreferrer">
+        <span>💬 QUIERO MI MAGNESIUM GLYCINATE</span>
+        <span class="btn-whatsapp__sub" id="precio-cta"></span>
+      </a>
+      <p class="footer-mini">BODEGA PORTILLA · MAGNESIUM GLYCINATE</p>
+    </div>
+  </div>
+
+  <a class="fab-whatsapp" href="https://wa.me/573173752073?text=Hola%2C%20quiero%20Magnesium%20Glycinate%20de%20Bodega%20Portilla" data-track="fab" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var cfg = window.LANDING_CONFIG || {};
+      var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var secciones = document.querySelectorAll('.seccion');
+      var dots = document.querySelectorAll('.indicador-scroll span');
+      var loader = document.getElementById('page-loader');
+
+      function isPlaceholder(val) {
+        return !val || String(val).indexOf('REEMPLAZA') !== -1;
+      }
+
+      /* Textos de precio / promo desde config */
+      var promoHero = document.getElementById('promo-hero');
+      var promoCta = document.getElementById('promo-cta');
+      var precioHero = document.getElementById('precio-hero');
+      var precioCta = document.getElementById('precio-cta');
+
+      if (promoHero) promoHero.textContent = cfg.precioLinea || 'Consulta precio y envío por WhatsApp';
+      if (promoCta) promoCta.textContent = '🔥 ' + (cfg.precioCta || 'Pregunta precio y disponibilidad hoy');
+      if (precioHero) precioHero.textContent = cfg.precioCta || 'Pregunta precio y disponibilidad';
+      if (precioCta) precioCta.textContent = cfg.precioLinea || 'Envíos Colombia · Respuesta rápida';
+
+      /* Sincronizar meta OG si siteUrl está configurado */
+      if (!isPlaceholder(cfg.siteUrl)) {
+        var base = cfg.siteUrl.replace(/\/$/, '');
+        var ogImage = base + '/imagenes/1.webp';
+        var tags = {
+          'og:url': base + '/',
+          'og:image': ogImage
+        };
+        Object.keys(tags).forEach(function (prop) {
+          var el = document.querySelector('meta[property="' + prop + '"]');
+          if (el) el.setAttribute('content', tags[prop]);
+        });
+        var twImg = document.querySelector('meta[name="twitter:image"]');
+        if (twImg) twImg.setAttribute('content', ogImage);
+        var canonical = document.querySelector('link[rel="canonical"]');
+        if (canonical) canonical.setAttribute('href', base + '/');
+      }
+
+      /* Google Analytics 4 */
+      if (!isPlaceholder(cfg.gaMeasurementId)) {
+        var gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + cfg.gaMeasurementId;
+        document.head.appendChild(gaScript);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', cfg.gaMeasurementId, { send_page_view: true });
+      }
+
+      /* Meta Pixel (Facebook / Instagram) */
+      if (!isPlaceholder(cfg.metaPixelId)) {
+        !function (f, b, e, v, n, t, s) {
+          if (f.fbq) return;
+          n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+          if (!f._fbq) f._fbq = n;
+          n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+          t = b.createElement(e); t.async = !0;
+          t.src = v; s = b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t, s);
+        }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', cfg.metaPixelId);
+        fbq('track', 'PageView');
+      }
+
+      function trackWhatsAppClick(location) {
+        if (typeof gtag === 'function') {
+          gtag('event', 'whatsapp_click', {
+            event_category: 'engagement',
+            event_label: location,
+            value: 1
+          });
+        }
+        if (typeof fbq === 'function') {
+          fbq('track', 'Contact', { content_name: location });
+        }
+      }
+
+      document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          trackWhatsAppClick(link.getAttribute('data-track') || 'whatsapp');
+        });
+      });
+
+      /* Ocultar loader cuando carga la primera imagen */
+      var heroImg = document.querySelector('#seccion-1 img');
+      function hideLoader() {
+        if (loader) loader.classList.add('oculto');
+      }
+      if (heroImg) {
+        if (heroImg.complete) hideLoader();
+        else {
+          heroImg.addEventListener('load', hideLoader);
+          heroImg.addEventListener('error', hideLoader);
+        }
+      }
+      setTimeout(hideLoader, 4000);
+
+      /* Fade-in secciones */
+      if ('IntersectionObserver' in window && !prefersReducedMotion) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -3% 0px' });
+        secciones.forEach(function (s) { observer.observe(s); });
+      } else {
+        secciones.forEach(function (s) { s.classList.add('visible'); });
+      }
+
+      var hero = document.getElementById('seccion-1');
+      if (hero) hero.classList.add('visible');
+
+      /* Indicador de scroll */
+      if (dots.length && 'IntersectionObserver' in window) {
+        var dotObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var idx = entry.target.getAttribute('data-slide');
+              dots.forEach(function (dot) {
+                dot.classList.toggle('activo', dot.getAttribute('data-dot') === idx);
+              });
+            }
+          });
+        }, { threshold: 0.45 });
+        secciones.forEach(function (s) { dotObserver.observe(s); });
+      }
+    })();
+  </script>
+</body>
+</html>
